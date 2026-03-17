@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recruiter — Career Assessment</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- STARS BACKGROUND -->
+  <div class="stars" id="stars"></div>
+
+  <!-- ========== LANDING SCREEN ========== -->
+  <div id="screen-landing" class="screen active">
+    <div class="landing-wrap">
+      <div class="pixel-badge">[ CONFIDENTIAL ]</div>
+      <h1 class="landing-title">RECRUIT<span class="orange">ER</span></h1>
+      <p class="landing-sub">Professional Career Assessment<br/>for Market Participants</p>
+
+      <div class="mascot-wrap">
+        <img src="mascot.png" alt="Pixel Recruiter" class="mascot-img" />
+        <div class="speech-bubble">
+          "Let's find out what<br/>you're ACTUALLY<br/>good at..."
+        </div>
+      </div>
+
+      <div class="landing-desc pixel-box">
+        <p>&#9733; 10 scientifically designed questions</p>
+        <p>&#9733; Personalized career recommendation</p>
+        <p>&#9733; Real job vacancies in the USA</p>
+        <p>&#9733; 100% free (unlike your last trade)</p>
+      </div>
+
+      <button class="pixel-btn btn-start" onclick="startQuiz()">
+        &#9654; START ASSESSMENT
+      </button>
+
+      <div class="landing-social-row">
+        <a class="pixel-btn btn-buy" href="https://pump.fun/coin/3YfhLKwdsP4Xd9DS92A8UPYQQLFttEa5UUM5EqDHpump" target="_blank" rel="noopener noreferrer">
+          &#9650; BUY
+        </a>
+        <a class="pixel-btn btn-x" data-social="x" href="#" target="_blank" rel="noopener noreferrer">
+          X
+        </a>
+      </div>
+
+      <p class="landing-disclaimer">* No traders were harmed in making this test</p>
+    </div>
+  </div>
+
+  <!-- ========== QUIZ SCREEN ========== -->
+  <div id="screen-quiz" class="screen">
+    <div class="quiz-wrap">
+      <div class="quiz-header">
+        <div class="quiz-logo">RECRUIT<span class="orange">ER</span></div>
+        <div class="header-links">
+          <a class="header-link header-link-buy" href="https://pump.fun/coin/3YfhLKwdsP4Xd9DS92A8UPYQQLFttEa5UUM5EqDHpump" target="_blank" rel="noopener noreferrer">BUY</a>
+          <a class="header-link header-link-x" data-social="x" href="#" target="_blank" rel="noopener noreferrer">X</a>
+        </div>
+        <div class="quiz-counter">
+          QUESTION <span id="q-current">1</span> / <span id="q-total">10</span>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-inner" id="progress-bar"></div>
+        <span class="progress-label" id="progress-label">0%</span>
+      </div>
+
+      <div class="quiz-box pixel-box">
+        <div class="quiz-q-num" id="quiz-q-num">Q.01</div>
+        <div class="quiz-question" id="quiz-question">Loading...</div>
+
+        <div class="quiz-options" id="quiz-options">
+          <!-- Options rendered by JS -->
+        </div>
+      </div>
+
+      <div class="quiz-stats">
+        <div class="stat-item">
+          <div class="stat-label">PORTFOLIO</div>
+          <div class="stat-value red" id="stat-portfolio">-∞%</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">HOPE</div>
+          <div class="stat-val-bar">
+            <div class="stat-hope-bar" id="stat-hope"></div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">SKILL</div>
+          <div class="stat-val-bar">
+            <div class="stat-skill-bar" id="stat-skill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== RESULTS SCREEN ========== -->
+  <div id="screen-results" class="screen">
+    <div class="results-wrap">
+      <div class="results-header">
+        <div class="quiz-logo">RECRUIT<span class="orange">ER</span></div>
+        <div class="header-links">
+          <a class="header-link header-link-buy" href="https://pump.fun/coin/3YfhLKwdsP4Xd9DS92A8UPYQQLFttEa5UUM5EqDHpump" target="_blank" rel="noopener noreferrer">BUY</a>
+          <a class="header-link header-link-x" data-social="x" href="#" target="_blank" rel="noopener noreferrer">X</a>
+        </div>
+        <div class="results-title-badge">ANALYSIS COMPLETE</div>
+      </div>
+
+      <div class="results-score-row">
+        <div class="results-score-box pixel-box">
+          <div class="score-label">YOUR SCORE</div>
+          <div class="score-value" id="res-score">—</div>
+          <div class="score-sub" id="res-score-sub">out of 40</div>
+        </div>
+        <div class="results-verdict pixel-box">
+          <div class="verdict-label">TRADING LEVEL</div>
+          <div class="verdict-value" id="res-verdict">DEGEN</div>
+          <div class="verdict-stars" id="res-stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="results-job-box pixel-box" id="results-job-box">
+        <div class="job-match-label">&#9733; YOUR CAREER MATCH &#9733;</div>
+        <div class="job-icon" id="res-job-icon">&#128296;</div>
+        <div class="job-title" id="res-job-title">PLUMBER</div>
+        <div class="job-desc" id="res-job-desc">Loading...</div>
+        <div class="job-salary" id="res-job-salary">$50,000–$75,000 / yr</div>
+      </div>
+
+      <div class="results-vacancies">
+        <div class="section-title">&#9660; REAL JOB VACANCIES IN THE USA &#9660;</div>
+        <div class="vacancies-grid" id="vacancies-grid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <div class="results-actions">
+        <button class="pixel-btn btn-retry" onclick="retakeQuiz()">&#8635; RETAKE TEST</button>
+        <button class="pixel-btn btn-share" onclick="shareResult()">&#9993; SHARE RESULT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SUPPORT CHAT ========== -->
+  <div id="chat-widget">
+    <button class="chat-toggle-btn" id="chat-toggle" onclick="toggleChat()">
+      <span class="chat-icon">&#9997;</span>
+      <span class="chat-label">SUPPORT</span>
+    </button>
+
+    <div class="chat-window pixel-box" id="chat-window">
+      <div class="chat-header">
+        <div class="chat-avatar">&#128373;</div>
+        <div class="chat-header-info">
+          <div class="chat-name">PIXEL HELPER 2000</div>
+          <div class="chat-status">&#9679; Online (barely)</div>
+        </div>
+        <button class="chat-close" onclick="toggleChat()">&#9747;</button>
+      </div>
+
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-msg bot">
+          <div class="chat-bubble">
+            Hello, trader! &#128075;<br/><br/>
+            I am PIXEL HELPER 2000.<br/>
+            I'm here to help you figure out what to do with your life.<br/><br/>
+            Type your question or pick one below:
+          </div>
+          <div class="chat-quick">
+            <button class="chat-quick-btn" onclick="quickQuestion('how does the test work')">How does the test work?</button>
+            <button class="chat-quick-btn" onclick="quickQuestion('are jobs real')">Are job listings real?</button>
+            <button class="chat-quick-btn" onclick="quickQuestion('can i retake')">Can I retake the test?</button>
+            <button class="chat-quick-btn" onclick="quickQuestion('how is job matched')">How is my job matched?</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-row">
+        <input type="text" class="chat-input" id="chat-input"
+               placeholder="Type message..."
+               onkeydown="if(event.key==='Enter') sendChat()" />
+        <button class="chat-send-btn" onclick="sendChat()">&#9658;</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
